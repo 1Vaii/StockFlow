@@ -1,5 +1,6 @@
-﻿namespace StockFlow.Domain.Entities;
-using StockFlow.Domain.Enums;
+﻿using StockFlow.Domain.Enums;
+namespace StockFlow.Domain.Entities;
+
 public class StockMovement
 {
     public Guid Id { get; set; }
