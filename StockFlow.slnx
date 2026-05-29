@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StockFlow.Domain/StockFlow.Domain.csproj" />
+  </Folder>
 </Solution>
