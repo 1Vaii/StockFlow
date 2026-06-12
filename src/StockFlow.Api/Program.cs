@@ -1,5 +1,8 @@
 using StockFlow.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using StockFlow.Application.Products.Queries.GetProducts;
+using StockFlow.Infrastructure.Products.Queries.GetProducts;
+using StockFlow.Api.Endpoints.Products;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<StockFlowDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped<IGetProductsQuery, GetProductsQuery>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -19,5 +23,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.MapProductEndpoints();
 
 app.Run();
