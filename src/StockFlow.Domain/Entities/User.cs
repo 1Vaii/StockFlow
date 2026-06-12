@@ -12,4 +12,5 @@ public class User
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public ICollection<StockMovement> StockMovements = new List<StockMovement>();
 }

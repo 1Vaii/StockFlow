@@ -14,4 +14,10 @@ public class StockMovement
     public string? Reason { get; set; }
     public Guid CreatedByUserId { get; set; }
     public DateTime CreatedAt { get; set; }
+    public User CreatedByUser { get; set; } = null!;
+    public Warehouse SourceWarehouse { get; set; } = null!;
+    public StorageLocation SourceStorageLocation { get; set; } = null!;
+    public Warehouse DestinationWarehouse { get; set; } = null!;
+    public StorageLocation DestinationStorageLocation { get; set; } = null!;
+    public Product Product { get; set; } = null!;
 }

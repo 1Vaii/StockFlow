@@ -9,4 +9,8 @@ public class StorageLocation
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public Warehouse Warehouse { get; set; } = null!;
+    public ICollection<StockItem> StockItems { get; set; } = new List<StockItem>();
+    public ICollection<StockMovement> SourceStockMovements { get; set; } = new List<StockMovement>();
+    public ICollection<StockMovement> DestinationStockMovements { get; set; } = new List<StockMovement>();
 }

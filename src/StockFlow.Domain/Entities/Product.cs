@@ -12,4 +12,6 @@ public class Product
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 	public Category Category { get; set; } = null!;
+	public ICollection<StockItem> StockItems { get; set; } = new List<StockItem>();
+	public ICollection<StockMovement> StockMovements { get; set; } = new List<StockMovement>();
 }
