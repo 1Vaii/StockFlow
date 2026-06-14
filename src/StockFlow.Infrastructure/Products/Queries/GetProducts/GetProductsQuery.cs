@@ -1,11 +1,11 @@
-﻿namespace StockFlow.Infrastructure.Products.Queries.GetProducts;
-using StockFlow.Application.Products.Queries.GetProducts;
+﻿using StockFlow.Application.Products.Queries.GetProducts;
 using StockFlow.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+namespace StockFlow.Infrastructure.Products.Queries.GetProducts;
+
 public class GetProductsQuery : IGetProductsQuery
 {
     private readonly StockFlowDbContext _dbContext;
-
     public GetProductsQuery(StockFlowDbContext stockFlowDbContext)
     {
         _dbContext = stockFlowDbContext;
