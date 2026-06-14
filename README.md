@@ -1,6 +1,6 @@
 # StockFlow
 
-StockFlow is a portfolio project for learning professional backend development with C#, .NET 10, ASP.NET Core Web API, EF Core, SQL Server, and WPF.
+StockFlow is a project for learning professional backend development with C#, .NET 10, ASP.NET Core Web API, EF Core, SQL Server, and WPF.
 
 ## Goal
 
