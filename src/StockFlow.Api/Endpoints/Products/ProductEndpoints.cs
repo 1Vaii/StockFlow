@@ -1,5 +1,6 @@
 ﻿using StockFlow.Application.Products.Queries.GetProducts;
 using StockFlow.Application.Products.Queries.GetProductById;
+using StockFlow.Application.Products.Commands.CreateProduct;
 
 namespace StockFlow.Api.Endpoints.Products;
 
@@ -26,6 +27,16 @@ public static class ProductEndpoints
             return product is null
                 ? Results.NotFound()
                 : Results.Ok(product);
+        });
+
+        app.MapPost("/api/products", async (
+            CreateProductRequest request,
+            ICreateProductCommand createProductCommand,
+            CancellationToken cancellationToken) =>
+        {
+            var product = await createProductCommand.CreateProductAsync(request, cancellationToken);
+
+            return Results.Created($"/api/products/{product.Id}", product);
         });
     }
 }

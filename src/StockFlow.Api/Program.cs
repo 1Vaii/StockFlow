@@ -5,7 +5,8 @@ using StockFlow.Application.Products.Queries.GetProductById;
 using StockFlow.Infrastructure.Products.Queries.GetProducts;
 using StockFlow.Infrastructure.Products.Queries.GetProductById;
 using StockFlow.Api.Endpoints.Products;
-
+using StockFlow.Application.Products.Commands.CreateProduct;
+using StockFlow.Infrastructure.Products.Commands.CreateProduct;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<StockFlowDbContext>(options =>
 
 builder.Services.AddScoped<IGetProductsQuery, GetProductsQuery>();
 builder.Services.AddScoped<IGetProductByIdQuery, GetProductByIdQuery>();
+builder.Services.AddScoped<ICreateProductCommand, CreateProductCommand>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
