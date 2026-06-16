@@ -7,9 +7,9 @@ using StockFlow.Infrastructure.Products.Queries.GetProductById;
 using StockFlow.Api.Endpoints.Products;
 using StockFlow.Application.Products.Commands.CreateProduct;
 using StockFlow.Infrastructure.Products.Commands.CreateProduct;
+using StockFlow.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
-
 
 // Add services to the container.
 builder.Services.AddDbContext<StockFlowDbContext>(options =>
@@ -21,6 +21,8 @@ builder.Services.AddScoped<ICreateProductCommand, CreateProductCommand>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
